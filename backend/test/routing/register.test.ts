@@ -1,5 +1,4 @@
-import { afterEach, beforeEach, describe, expect, jest, test } from "@jest/globals";
-jest.dontMock("../../src/routing/routeregister.ts");
+import { beforeEach, describe, expect, jest, test } from "@jest/globals";
 
 describe("register module", () => {
     let { registerRoutes, routes } = <typeof import("../../src/routing/register")>{};

@@ -1,0 +1,27 @@
+
+.header-background {
+  background-color: #FEF7FF !important;
+  max-height: 6%;
+}
+
+.header-spacer {
+  margin: 1%;
+}
+
+.logo{
+  width: 45px;
+  height: 45px;
+}
+
+.bottom-spacer {
+  height: 1%;
+  background-color: white !important;
+}
+
+.align-right {
+  @media print {
+    visibility: hidden;
+  }
+  margin-left: auto;
+  margin-right: 0;
+}

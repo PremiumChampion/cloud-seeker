@@ -3,8 +3,13 @@ services:
     image: cloud-seeker/backend
     build:
       context: ../backend
+    volumes:
+      - ./configuration:/cloudseeker/configuration
     environment:
-      - DB_CONNECTION_STRING=mongodb:\\mongodb:27017
+      - DB_CONNECTION_STRING=mongodb://mongodb:27017
+      - CATEGORY_TEMPLATES=/cloudseeker/configuration/samplecategory.json
+      - DUMMY_CSV_IMPORT=/cloudseeker/configuration/dummyCsvImport.csv
+      - DUMMY_DATA_URL=http://dummydata/archive.csv.gz
 
   reverseproxy:
     image: nginx
@@ -15,5 +20,13 @@ services:
     extra_hosts:
       host.docker.internal: host-gateway
 
+  dummydata:
+    image: cloudseeker/dummydata
+
   mongodb:
     image: mongo
+    volumes:
+      - ./mongodb:/data/db # storing persistent data
+    # ports should only be open when debugging with MongoDB Compass
+    ports:
+      - "27017:27017"

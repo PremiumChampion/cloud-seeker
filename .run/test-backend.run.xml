@@ -1,0 +1,18 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="test-backend" type="js.build_tools.npm" folderName="backend">
+    <package-json value="$PROJECT_DIR$/backend/package.json" />
+    <command value="run" />
+    <scripts>
+      <script value="test" />
+    </scripts>
+    <node-interpreter value="project" />
+    <envs>
+      <env name="CATEGORY_TEMPLATES" value="../devcontainer/configuration/samplecategory.json"/>
+      <env name="DB_CONNECTION_STRING" value="mongodb://localhost:27017" />
+      <env name="DUMMY_CSV_IMPORT" value="../devcontainer/configuration/dummyCsvImport.csv"/>
+      <env name="DUMMY_DATA_URL" value="http://dummydata/archive.csv.gz"/>
+      <env name="INFRACOST_API_KEY" value="ico-L0D8qyYQ38KgwpHmuujgj4AxWtfZR9CD" />
+    </envs>
+    <method v="2" />
+  </configuration>
+</component>

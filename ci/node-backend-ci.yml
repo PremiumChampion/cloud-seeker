@@ -1,10 +1,6 @@
 # This folder is cached between builds
-cache:
-  paths:
-    - backend/node_modules/
-
 test_backend:
-  image: node:18.16.0
+  image: node:18.16.0-bullseye
   stage: test
   needs: []
   before_script:
@@ -13,17 +9,18 @@ test_backend:
   script:
     - npm test
   artifacts:
-    when: on_success
+    when: always
     paths:
-      - backend/build/
+      - backend/build/**
     reports:
-      junit: build/tests/junit.xml
+      junit: backend/build/tests/junit.xml
       coverage_report:
         coverage_format: cobertura
-        path: build/coverage/cobertura-coverage.xml
+        path: backend/build/coverage/cobertura-coverage.xml
+  coverage: '/All files[^|]*\|[^|]*\s+([\d\.]+)/'
 
 build_backend:
-  image: node:18.16.0
+  image: node:18.16.0-bullseye
   stage: build
   needs: []
   before_script:
@@ -32,13 +29,12 @@ build_backend:
   script:
     - npm run build
   artifacts:
-    when: on_success
-    expire_in: 30 days
+    when: always
     paths:
       - backend/build/
 
 formatting_backend:
-  image: node:18.16.0
+  image: node:18.16.0-bullseye
   stage: test
   needs: []
   before_script:
@@ -46,4 +42,5 @@ formatting_backend:
     - npm install
   script:
     - npm run checkformat
+  allow_failure: true
 

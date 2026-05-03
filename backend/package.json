@@ -7,40 +7,56 @@
         "test": "jest",
         "build": "webpack --config webpack.prod.config.js",
         "start": "ts-node --project tsconfig.json src/index.ts",
+        "watch": "tsx watch src/index.ts",
         "checkformat": "prettier . --check",
         "format": "prettier . --write",
         "clean": "rimraf build",
         "containerise": "docker build -t cloud-seeker/backend:latest ."
     },
     "devDependencies": {
+        "@jest-mock/express": "^2.0.2",
         "@jest/globals": "^29.5.0",
+        "@shelf/jest-mongodb": "^4.1.7",
         "@types/cors": "^2.8.10",
         "@types/express": "^4.17.12",
         "@types/joi": "^17.2.3",
         "@types/jsonwebtoken": "^8.5.6",
-        "@types/node": "^15.14.0",
+        "@types/lodash": "^4.14.201",
+        "@types/node": "^15.14.9",
         "@types/webpack-env": "^1.16.0",
         "@types/ws": "^8.5.5",
         "jest": "^29.5.0",
         "jest-junit": "^16.0.0",
+        "mongodb-memory-server": "^9.0.0",
         "prettier": "^3.0.0",
         "rimraf": "^3.0.2",
         "ts-jest": "^29.1.0",
         "ts-loader": "^9.2.3",
         "ts-node": "^10.9.1",
+        "tsx": "^3.14.0",
         "typescript": "^4.3.5",
         "webpack": "^5.88.2",
-        "webpack-cli": "^5.1.4",
-        "@jest-mock/express": "^2.0.2"
+        "webpack-cli": "^5.1.4"
     },
     "dependencies": {
+        "axios": "^1.6.0",
+        "body-parser": "^1.20.2",
         "bufferutil": "^4.0.7",
         "cors": "^2.8.5",
+        "csv-parser": "^3.0.0",
         "express": "^4.17.1",
-        "joi": "^17.5.0",
+        "joi": "^17.11.0",
         "jsonwebtoken": "^9.0.1",
+        "lodash": "^4.17.21",
+        "mongodb": "^5.9.0",
+        "mongodb-memory-server": "^9.0.0",
         "socket.io": "^4.4.1",
         "utf-8-validate": "^5.0.10"
     },
-    "license": "ISC"
+    "license": "ISC",
+    "config": {
+        "mongodbMemoryServer": {
+            "runtimeDownload": true
+        }
+    }
 }

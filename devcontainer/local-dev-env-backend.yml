@@ -6,16 +6,20 @@ services:
 
   reverseproxy:
     image: nginx
+    extra_hosts:
+      host.docker.internal: host-gateway
     volumes:
-      - ./nginx-frontend:/etc/nginx/
+      - ./nginx-backend:/etc/nginx/
     ports:
       - "8080:80"
 
+  dummydata:
+    image: cloudseeker/dummydata
+
   mongodb:
-    # mongodb should only be needed for a cache on runtime and might not store any persistent data (tbd)
     image: mongo
     volumes:
-      - ./mongodb:/data
+      - ./mongodb:/data/db # storing persistent data
     # ports should only be open when debugging with MongoDB Compass
     ports:
       - "27017:27017"
